@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Fundamentals — Semester 2</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== DIALOG PENGESAHAN RESET ===== -->
+  <div class="confirm-overlay hidden" id="resetConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle">
+    <div class="confirm-modal">
+      <div class="confirm-modal__icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h2 class="confirm-modal__title" id="resetConfirmTitle">Reset Progress?</h2>
+      <p class="confirm-modal__desc">Semua topik akan dikembalikan ke "Belum Mula". Nama anda akan kekal. Tindakan ini tidak boleh dibuat asal.</p>
+      <div class="confirm-modal__actions">
+        <button class="btn-cancel" id="resetConfirmCancel" type="button">
+          <i class="fa-solid fa-xmark"></i> Batal
+        </button>
+        <button class="btn-danger" id="resetConfirmYes" type="button">
+          <i class="fa-solid fa-rotate-left"></i> Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL INPUT NAMA PELAJAR ===== -->
+  <div class="name-modal-overlay" id="nameModalOverlay" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="name-modal">
+      <div class="name-modal__icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h2 class="name-modal__title" id="nameModalTitle">Selamat Datang!</h2>
+      <p class="name-modal__desc">Masukkan nama anda untuk mula menggunakan dashboard ini.</p>
+      <form class="name-modal__form" id="nameModalForm" autocomplete="off">
+        <label class="name-modal__label" for="nameModalInput">Nama Pelajar</label>
+        <input
+          class="name-modal__input"
+          id="nameModalInput"
+          type="text"
+          placeholder="Contoh: Ahmad Faris"
+          maxlength="60"
+          required
+        />
+        <button class="name-modal__btn" type="submit">
+          <i class="fa-solid fa-arrow-right"></i> Teruskan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <img class="header-icon header-logo" src="logo-pbu-ori.png" alt="Logo PBU" />
+        <div class="header-titles">
+          <h1 class="header-title">Cybersecurity Fundamentals</h1>
+          <p class="header-subtitle">Semester 2</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="student-name" id="studentName">Pelajar</span>
+        <span class="status-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== NAVIGATION TABS ===== -->
+  <nav class="tab-nav" role="tablist">
+    <div class="tab-nav-inner">
+      <button
+        class="tab-btn active"
+        id="tab-overview"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-overview"
+        data-tab="overview"
+      >
+        <i class="fa-solid fa-gauge-high"></i>
+        Overview
+      </button>
+      <button
+        class="tab-btn"
+        id="tab-tracker"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-tracker"
+        data-tab="tracker"
+      >
+        <i class="fa-solid fa-list-check"></i>
+        Module Tracker
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- Overview Panel -->
+    <section
+      id="panel-overview"
+      class="tab-panel active"
+      role="tabpanel"
+      aria-labelledby="tab-overview"
+    >
+      <div class="overview-container">
+
+        <!-- Salam peribadi -->
+        <p class="overview-greeting">Selamat datang, <span id="overviewStudentName">Pelajar</span>! 👋</p>
+
+        <!-- 3 Kad Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card stat-card--green">
+            <div class="stat-card__icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statCompleted">0</span>
+              <span class="stat-card__label">Topik Siap</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--yellow">
+            <div class="stat-card__icon"><i class="fa-solid fa-spinner"></i></div>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statInProgress">0</span>
+              <span class="stat-card__label">Topik Dalam Progress</span>
+            </div>
+          </div>
+          <div class="stat-card stat-card--grey">
+            <div class="stat-card__icon"><i class="fa-solid fa-circle-minus"></i></div>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statNotStarted">0</span>
+              <span class="stat-card__label">Topik Belum Mula</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Keseluruhan -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-title"><i class="fa-solid fa-chart-line"></i> Kemajuan Keseluruhan</span>
+            <span class="progress-label" id="progressLabel">0 daripada 8 topik siap (0%)</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Seksyen Topik Seterusnya -->
+        <div class="next-topics-section">
+          <h2 class="next-topics-title"><i class="fa-solid fa-forward"></i> Topik Seterusnya</h2>
+          <div class="next-topics-list" id="nextTopicsList">
+            <!-- Diisi secara dinamik oleh renderOverview() -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Module Tracker Panel -->
+    <section
+      id="panel-tracker"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-tracker"
+    >
+      <div class="tracker-container">
+        <div class="tracker-header">
+          <div class="tracker-header__left">
+            <h2 class="tracker-title"><i class="fa-solid fa-list-check"></i> Module Tracker</h2>
+            <p class="tracker-subtitle">Kemaskini status pembelajaran anda untuk setiap topik.</p>
+          </div>
+          <button class="btn-reset" id="resetProgressBtn" type="button">
+            <i class="fa-solid fa-rotate-left"></i> Reset Progress
+          </button>
+        </div>
+        <div class="module-grid" id="moduleGrid">
+          <!-- Diisi secara dinamik oleh renderModuleTracker() -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Cybersecurity Fundamentals &mdash; Semester 2 &nbsp;|&nbsp; &copy; 2025</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Tab-switching logic (inline — minimal, no dependency on data/app) -->
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels  = document.querySelectorAll('.tab-panel');
+
+      function switchTab(targetTab) {
+        tabBtns.forEach(function (btn) {
+          const isActive = btn.dataset.tab === targetTab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'panel-' + targetTab);
+        });
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      // Expose globally so app.js can trigger tab switch programmatically
+      window.switchTab = switchTab;
+    })();
+  </script>
+
+</body>
+</html>
